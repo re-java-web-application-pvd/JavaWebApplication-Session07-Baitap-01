@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant Profile Thymeleaf</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        form { max-width: 420px; }
+        label { display: block; margin-top: 14px; font-weight: bold; }
+        input[type=text] { width: 100%; padding: 8px; box-sizing: border-box; }
+        .checkbox { margin-top: 14px; }
+        button { margin-top: 16px; padding: 10px 16px; }
+    </style>
+</head>
+<body>
+<h2>Bài 1 - Form Thymeleaf</h2>
+<form th:action="@{/restaurant/update-profile}" th:object="${restaurantProfile}" method="post">
+    <label for="name">Tên cửa hàng</label>
+    <input id="name" type="text" th:field="*{name}">
+
+    <label for="phone">Số điện thoại</label>
+    <input id="phone" type="text" th:field="*{phone}">
+
+    <div class="checkbox">
+        <input id="active" type="checkbox" th:field="*{active}">
+        <label for="active" style="display:inline; font-weight:normal;">Đang mở cửa</label>
+    </div>
+
+    <button type="submit">Lưu thông tin</button>
+</form>
+</body>
+</html>
